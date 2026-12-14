@@ -2,6 +2,13 @@
 // Cada item: id único, data, título, texto e comoUsar (linguagem simples).
 window.NOVIDADES = [
   {
+    id: "2026-12-14-estetica-premium",
+    data: "14/12/2026",
+    titulo: "Página mais alinhada e profissional",
+    texto: "Centralizei os botões, alinhei os filtros da coleção e ajustei os tamanhos das peças para nada ficar cortado no celular.",
+    comoUsar: "É só abrir a página da loja no celular e conferir o visual novo."
+  },
+  {
     id: "2026-12-14-pagina-loft777",
     data: "14/12/2026",
     titulo: "Sua página da Loft 777 está no ar",
