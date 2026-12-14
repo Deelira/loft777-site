@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loft 777 — Moda masculina em Conceição-PB</title>
+<meta name="description" content="Estilo que te acompanha. A maior loja multimarcas de Conceição-PB: Teaser, Lucky, Polo Wear e as melhores marcas. Monte sua sacola e peça pelo WhatsApp — enviamos para todo o Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f5efe3;--muted:#bcae94;--line:#2e281c;--bg:#0a0908;--soft:#100e0b;--surface:#161410;--gold:#c9a24b;--gold-light:#e8cb84;--gold-ink:#1a1405;--accent:#c9a24b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+::selection{background:var(--gold);color:var(--gold-ink)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header{position:fixed;inset:0 0 auto;background:rgba(10,9,8,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;font-family:Archivo,sans-serif;font-weight:900;letter-spacing:.04em;font-size:1.25rem;color:var(--ink)}
+.logo img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#000;border:1px solid rgba(201,162,75,.55)}
+.logo span{font-weight:600;color:var(--gold);letter-spacing:.18em;font-size:.68rem;display:block;text-transform:uppercase}
+.menu{display:flex;gap:26px;font-size:.92rem;font-weight:600;color:#e9e1cf}
+.menu a:hover{color:var(--gold-light)}
+.bagbtn{background:var(--gold);color:var(--gold-ink);border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;font-family:inherit}
+.bagbtn:hover{background:var(--gold-light)}
+.hero{padding:132px 0 64px;background:radial-gradient(720px 420px at 85% 0%,rgba(201,162,75,.14),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:700;color:var(--gold)}
+h1{font-family:Archivo,sans-serif;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02;font-weight:900;letter-spacing:-.02em;margin:14px 0 18px;color:var(--ink)}
+.lead{color:#d9cfb8;font-size:1.08rem;max-width:34rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{background:var(--gold);color:var(--gold-ink);padding:14px 24px;border-radius:999px;font-weight:800;border:1px solid var(--gold);cursor:pointer;font-family:inherit;font-size:.95rem}
+.btn:hover{background:var(--gold-light);border-color:var(--gold-light)}
+.btn.ghost{background:transparent;color:var(--gold-light);border-color:rgba(201,162,75,.6)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold-light);background:rgba(201,162,75,.08)}
+.hero-img{border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--surface);border:1px solid var(--line)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.brands{border-block:1px solid var(--line);padding:22px 0;background:var(--soft)}
+.brands .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.9rem;color:var(--gold)}
+section{padding:72px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+h2{font-family:Archivo,sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:-.02em;line-height:1.08;color:var(--ink)}
+.sec-head p{color:var(--muted);max-width:30rem}
+.sec-head p.eyebrow{color:var(--gold)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:transparent;color:#e9e1cf;border-radius:999px;padding:9px 18px;font-weight:600;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:var(--gold);color:var(--gold-light)}
+.chip.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.card .ph{aspect-ratio:3/4;background:#1c1913;position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:10px;bottom:10px;background:rgba(10,9,8,.85);color:var(--gold-light);border:1px solid rgba(201,162,75,.45);font-size:.68rem;font-weight:700;padding:4px 9px;border-radius:999px}
+.card .info{padding:16px}
+.card h3{font-size:1rem;font-family:Archivo,sans-serif;color:var(--ink)}
+.card .cat{color:var(--muted);font-size:.85rem;margin:2px 0 12px}
+.sizes{display:flex;gap:6px;margin-bottom:12px}
+.sizes button{border:1px solid var(--line);background:transparent;color:#e9e1cf;border-radius:8px;padding:6px 10px;font-weight:600;cursor:pointer;font-family:inherit;font-size:.82rem}
+.sizes button:hover{border-color:var(--gold)}
+.sizes button.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:800}
+.add{width:100%;background:var(--gold);color:var(--gold-ink);border:0;border-radius:12px;padding:12px;font-weight:800;cursor:pointer;font-family:inherit}
+.add:hover{background:var(--gold-light)}
+.vitrine{background:var(--soft);border-block:1px solid var(--line)}
+.feed{max-width:560px;margin:0 auto;max-height:760px;overflow-y:auto;overscroll-behavior:auto;touch-action:pan-y;padding-right:4px}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:22px}
+.post .ph{aspect-ratio:4/5;background:#1c1913}
+.post .ph img{width:100%;height:100%;object-fit:cover}
+.post .body{padding:16px 18px}
+.post .who{font-weight:800;font-family:Archivo,sans-serif;font-size:.92rem;color:var(--gold-light)}
+.post .cap{color:#e9e1cf;margin-top:4px}
+.actions{display:flex;gap:10px;margin-top:14px}
+.actions button{border:1px solid var(--line);background:transparent;color:#e9e1cf;border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer;font-family:inherit}
+.actions button:hover{border-color:var(--gold)}
+.actions button.liked{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:800}
+.comments{margin-top:12px;font-size:.9rem;color:#d9cfb8}
+.comments div{padding:6px 0;border-top:1px solid var(--line)}
+.cform{display:flex;gap:8px;margin-top:12px}
+.cform input{flex:1;border:1px solid var(--line);background:#0f0d0a;color:var(--ink);border-radius:999px;padding:10px 16px;font-family:inherit;min-width:0}
+.cform input::placeholder{color:#8d8069}
+.cform input:focus{outline:2px solid rgba(201,162,75,.55);outline-offset:1px}
+.cform button{background:var(--gold);color:var(--gold-ink);border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;font-family:inherit}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.visit img{border-radius:24px;aspect-ratio:4/3;object-fit:cover;width:100%;border:1px solid var(--line)}
+.visit p{color:#d9cfb8}
+.visit p.eyebrow{color:var(--gold)}
+footer{background:#070606!important;color:#d8cdb4!important;border-top:1px solid #2e281c;padding:48px 0 90px;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+footer .foot-brand{display:flex;align-items:center;gap:16px;color:#d8cdb4}
+footer .foot-brand img{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#000;border:1px solid rgba(201,162,75,.55)}
+footer strong{color:#e8cb84!important;letter-spacing:.04em}
+footer .credit{color:#bcae94}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:80;display:none}
+.drawer.open{display:block}
+.panel{position:absolute;right:0;top:0;height:100%;width:min(420px,92vw);background:#12100d;color:var(--ink);border-left:1px solid var(--line);padding:26px;overflow-y:auto}
+.panel h3{font-family:Archivo,sans-serif;font-size:1.4rem;margin-bottom:6px;color:var(--ink)}
+.item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item small{color:var(--muted);display:block}
+.remove{background:none;border:0;color:#ff9d8a;font-weight:700;cursor:pointer;font-family:inherit}
+.empty{color:var(--muted);padding:24px 0}
+.send{width:100%;margin-top:22px;background:#1faa55;color:#fff;border:0;border-radius:14px;padding:16px;font-weight:800;cursor:pointer;font-family:inherit;font-size:1rem}
+.close{float:right;background:#1c1913;color:var(--gold-light);border:1px solid var(--line);border-radius:999px;width:38px;height:38px;font-size:1.1rem;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:var(--gold);color:var(--gold-ink);padding:13px 22px;border-radius:999px;font-weight:700;z-index:90;transition:.3s;opacity:0;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%);opacity:1}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero-grid,.visit{grid-template-columns:1fr}.menu{display:none}.hero{padding-top:112px}}
+@media(max-width:520px){.grid{gap:14px}.card .info{padding:12px}section{padding:52px 0}.logo{font-size:1.05rem}.logo img{width:42px;height:42px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#"><img data-logo alt="Logomarca Loft 777"><span style="font-size:inherit;letter-spacing:.04em;text-transform:none;color:inherit;display:block">LOFT 777<span>Moda masculina</span></span></a>
+  <nav class="menu"><a href="#colecao">Coleção</a><a href="#vitrine">Novidades</a><a href="#visite">Visite</a></nav>
+  <button class="bagbtn" id="openBag">Sacola (<span id="bagCount">0</span>)</button>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">Conceição-PB · Moda masculina</p>
+    <h1>Estilo que te acompanha.</h1>
+    <p class="lead">As melhores marcas você encontra aqui, na maior loja multimarcas de Conceição. Veja as peças, monte sua sacola com o tamanho certo e peça direto no meu WhatsApp — envio para todo o Brasil.</p>
+    <div class="cta"><a class="btn" href="#colecao">Ver a coleção</a><a class="btn ghost" href="#vitrine">Novidades da loja</a></div>
+  </div>
+  <div class="hero-img"><img id="heroImg" alt="Loft 777 em Conceição-PB"></div>
+</div></div>
+
+<div class="brands"><div class="wrap"><span>Teaser</span><span>Lucky</span><span>Polo Wear</span><span>Lipse Jeans</span><span>Multimarcas</span></div></div>
+
+<section id="colecao"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">Coleção</p><h2>Escolha sua peça</h2></div>
+  <p>Selecione o tamanho e adicione à sacola. Preço e disponibilidade eu confirmo com você no WhatsApp.</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="vitrine" id="vitrine"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">Vitrine viva</p><h2>Novidades da loja</h2></div>
+  <p>Posto aqui as peças que acabaram de chegar. Curta, comente e chame no WhatsApp pra garantir a sua.</p></div>
+  <div class="feed" id="feed"></div>
+</div></section>
+
+<section id="visite"><div class="wrap visit">
+  <img id="visitImg" alt="Peças da Loft 777 em Conceição-PB">
+  <div>
+    <p class="eyebrow">Visite a loja</p>
+    <h2 style="margin:12px 0 14px">Passa aqui em Conceição-PB</h2>
+    <p>Estou na Av. Governador Wilson Braga Leite, 210. Vem provar com calma e sair no estilo — ou monta a sacola aqui na página que eu envio para todo o Brasil.</p>
+    <div class="cta"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5583998628157?text=Oi!%20Vim%20pela%20p%C3%A1gina%20da%20Loft%20777%20e%20quero%20saber%20das%20novidades.">Chamar no WhatsApp</a>
+    <a class="btn ghost" target="_blank" rel="noopener" href="https://www.instagram.com/loft777moda_masculina/">Instagram @loft777moda_masculina</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-brand"><img data-logo alt="Logomarca Loft 777"><div><strong>LOFT 777</strong><br>Moda masculina · Conceição-PB</div></div>
+  <div class="credit">Página criada por Alisson Lira</div>
+</div></footer>
+
+<div class="drawer" id="drawer"><div class="panel">
+  <button class="close" id="closeBag" aria-label="Fechar sacola">×</button>
+  <h3>Sua sacola</h3>
+  <p style="color:var(--muted)">Confira as peças e tamanhos. O pedido abre no meu WhatsApp.</p>
+  <div id="bagItems"></div>
+  <button class="send" id="sendOrder">Pedir pelo WhatsApp</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/logo.js"></script>
+<script src="assets/js/fotos.js"></script>
+<script>
+const WHATS = "5583998628157";
+const PRODUCTS = [
+  {id:1,name:"Camiseta Teaser — coleção nova",cat:"Camisetas",img:"teaser-colecao"},
+  {id:2,name:"Polo Wear casual",cat:"Camisas",img:"polo-wear"},
+  {id:3,name:"Camiseta premium estampada",cat:"Camisetas",img:"marcas"},
+  {id:4,name:"Calças jeans Lipse",cat:"Calças",img:"lipse-jeans"},
+  {id:5,name:"Tênis branco",cat:"Calçados",img:"calcados",sizes:["38","39","40","41","42","43"]},
+  {id:6,name:"Bonés Teaser",cat:"Acessórios",img:"bones",sizes:["Único"]},
+  {id:7,name:"Kit Teaser All Style",cat:"Conjuntos",img:"kit"},
+  {id:8,name:"Camiseta oversized Teaser",cat:"Camisetas",img:"oversized"},
+  {id:9,name:"Conjunto oversized Lucky",cat:"Conjuntos",img:"conjuntos-lucky"},
+  {id:10,name:"Polo premium branca",cat:"Camisas",img:"premium"},
+  {id:11,name:"Camisas Teaser — variedades",cat:"Camisas",img:"variedades"}
+];
+const CATS = ["Tudo","Camisas","Camisetas","Calças","Conjuntos","Calçados","Acessórios"];
+const SIZES = ["P","M","G","GG"];
+let filter = "Tudo";
+const chosen = {};
+let bag = JSON.parse(localStorage.getItem("loft-bag") || "[]");
+
+const $ = s => document.querySelector(s);
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
+function imgUrl(key){return (window.LOFT&&window.LOFT.fotos&&window.LOFT.fotos[key])||"";}
+
+function renderFilters(){
+  $("#filters").innerHTML = CATS.map(c=>'<button class="chip'+(c===filter?" on":"")+'" data-cat="'+c+'">'+c+"</button>").join("");
+  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.cat;renderFilters();renderGrid();});
+}
+function renderGrid(){
+  const list = PRODUCTS.filter(p=>filter==="Tudo"||p.cat===filter);
+  $("#grid").innerHTML = list.map(p=>{
+    const sizes = p.sizes || SIZES; const size = chosen[p.id] || sizes[Math.min(1,sizes.length-1)];
+    return '<article class="card"><div class="ph"><img loading="lazy" src="'+imgUrl(p.img)+'" alt="'+p.name+'"><span class="tag">Foto real da loja</span></div>'+
+    '<div class="info"><h3>'+p.name+'</h3><p class="cat">'+p.cat+' · preço no WhatsApp</p>'+
+    '<div class="sizes">'+sizes.map(s=>'<button data-p="'+p.id+'" data-s="'+s+'" class="'+(s===size?"on":"")+'">'+s+"</button>").join("")+"</div>"+
+    '<button class="add" data-add="'+p.id+'">Adicionar à sacola</button></div></article>';
+  }).join("");
+  document.querySelectorAll(".sizes button").forEach(b=>b.onclick=()=>{chosen[b.dataset.p]=b.dataset.s;renderGrid();});
+  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{
+    const p = PRODUCTS.find(x=>x.id==b.dataset.add);
+    bag.push({name:p.name,size:chosen[p.id]||(p.sizes?p.sizes[Math.min(1,p.sizes.length-1)]:"M")});
+    localStorage.setItem("loft-bag",JSON.stringify(bag));
+    renderBag(); toast(p.name+" na sacola");
+  });
+}
+function renderBag(){
+  $("#bagCount").textContent = bag.length;
+  $("#bagItems").innerHTML = bag.length ? bag.map((i,idx)=>
+    '<div class="item"><div><strong>'+i.name+'</strong><small>Tamanho '+i.size+'</small></div>'+
+    '<button class="remove" data-rm="'+idx+'">Remover</button></div>').join("")
+    : '<p class="empty">Sua sacola está vazia. Escolha uma peça na coleção.</p>';
+  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{
+    bag.splice(+b.dataset.rm,1);localStorage.setItem("loft-bag",JSON.stringify(bag));renderBag();
+  });
+}
+$("#openBag").onclick=()=>$("#drawer").classList.add("open");
+$("#closeBag").onclick=()=>$("#drawer").classList.remove("open");
+$("#drawer").addEventListener("click",e=>{if(e.target.id==="drawer")e.target.classList.remove("open");});
+$("#sendOrder").onclick=()=>{
+  if(!bag.length){toast("Adicione uma peça primeiro");return;}
+  const lines = bag.map(i=>"• "+i.name+" — tamanho "+i.size).join("\n");
+  const msg = "Oi! Vim pela página da Loft 777 e quero pedir:\n"+lines+"\nPode me passar preço e disponibilidade?";
+  window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg),"_blank");
+};
+
+/* Vitrine viva */
+const SEED = [
+  {id:"seed-real1",img:imgUrl("teaser-colecao"),cap:"Coleção nova Teaser na loja. Chama no WhatsApp e garante a sua no seu tamanho.",likes:0,comments:[]},
+  {id:"seed-real2",img:imgUrl("calcados"),cap:"Tênis branco e preto, do 38 ao 43. Me chama e confere sua numeração.",likes:0,comments:[]},
+  {id:"seed-real3",img:imgUrl("lipse-jeans"),cap:"Calças jeans novas na arara. Passa aqui em Conceição-PB ou pede pelo WhatsApp — envio para todo o Brasil.",likes:0,comments:[]}
+];
+function loadPosts(){
+  const saved = JSON.parse(localStorage.getItem("loft-posts") || "null");
+  if(!saved || !saved.length) return SEED;
+  const onlyOldSeeds = saved.every(p=>["seed1","seed2","seed3"].includes(p.id));
+  return onlyOldSeeds ? SEED : saved;
+}
+function savePosts(p){localStorage.setItem("loft-posts",JSON.stringify(p));}
+let posts = loadPosts();
+let liked = JSON.parse(localStorage.getItem("loft-liked") || "{}");
+function renderFeed(){
+  $("#feed").innerHTML = posts.map(p=>
+    '<article class="post"><div class="ph"><img loading="lazy" src="'+p.img+'" alt="Novidade da Loft 777"></div>'+
+    '<div class="body"><p class="who">loft777moda_masculina</p><p class="cap">'+p.cap+'</p>'+
+    '<div class="actions"><button data-like="'+p.id+'" class="'+(liked[p.id]?"liked":"")+'">♥ '+(p.likes||0)+'</button>'+
+    '<button data-focus="'+p.id+'">Comentar</button></div>'+
+    '<div class="comments">'+(p.comments||[]).map(c=>"<div><strong>visitante</strong> "+c+"</div>").join("")+"</div>"+
+    '<form class="cform" data-form="'+p.id+'"><input placeholder="Escreva um comentário..." maxlength="140"><button>Enviar</button></form>'+
+    "</div></article>").join("");
+  document.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>{
+    const p = posts.find(x=>x.id===b.dataset.like);
+    if(liked[p.id]){p.likes=Math.max(0,(p.likes||0)-1);delete liked[p.id];}
+    else{p.likes=(p.likes||0)+1;liked[p.id]=true;}
+    localStorage.setItem("loft-liked",JSON.stringify(liked));savePosts(posts);renderFeed();
+  });
+  document.querySelectorAll("[data-focus]").forEach(b=>b.onclick=()=>{
+    const input=document.querySelector('[data-form="'+b.dataset.focus+'"] input'); if(input)input.focus();
+  });
+  document.querySelectorAll("[data-form]").forEach(f=>f.onsubmit=e=>{
+    e.preventDefault();
+    const input=f.querySelector("input"); const text=input.value.trim(); if(!text)return;
+    const p=posts.find(x=>x.id===f.dataset.form); p.comments=p.comments||[]; p.comments.push(text);
+    savePosts(posts);renderFeed();toast("Comentário publicado");
+  });
+}
+document.querySelectorAll("[data-logo]").forEach(i=>i.src=window.LOFT_LOGO||"");
+if(window.LOFT_LOGO){const f=document.createElement("link");f.rel="icon";f.href=window.LOFT_LOGO;document.head.appendChild(f);}
+$("#heroImg").src=imgUrl("hero");$("#visitImg").src=imgUrl("visite");
+renderFilters();renderGrid();renderBag();renderFeed();
+</script>
+</body>
+</html>

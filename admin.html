@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel — Loft 777</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f5efe3;--muted:#bcae94;--line:#2e281c;--soft:#0a0908;--surface:#161410;--gold:#c9a24b;--gold-light:#e8cb84;--gold-ink:#1a1405;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--soft);line-height:1.55}
+::selection{background:var(--gold);color:var(--gold-ink)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 70px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#000;border:1px solid rgba(201,162,75,.55)}
+h1{font-family:Archivo,sans-serif;font-weight:900;font-size:1.7rem;letter-spacing:-.01em;color:var(--ink)}
+h2{font-family:Archivo,sans-serif;font-size:1.15rem;margin-bottom:14px;color:var(--gold-light)}
+p.sub{color:var(--muted);margin:6px 0 20px}
+label{font-weight:600;font-size:.9rem;display:block;margin:14px 0 6px;color:#e9e1cf}
+input,textarea{width:100%;border:1px solid var(--line);background:#0f0d0a;color:var(--ink);border-radius:12px;padding:13px 15px;font-family:inherit;font-size:1rem}
+input::placeholder,textarea::placeholder{color:#8d8069}
+input:focus,textarea:focus{outline:2px solid rgba(201,162,75,.55);outline-offset:1px}
+.btn{background:var(--gold);color:var(--gold-ink);border:0;border-radius:12px;padding:14px 22px;font-weight:800;cursor:pointer;font-family:inherit;width:100%;margin-top:18px}
+.btn:hover{background:var(--gold-light)}
+.btn.light{background:transparent;color:var(--gold-light);border:1px solid rgba(201,162,75,.6);width:auto;margin-top:0;padding:10px 18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.bell{position:relative;background:#1c1913;border:1px solid var(--line);color:var(--gold-light);border-radius:999px;width:46px;height:46px;font-size:1.15rem;cursor:pointer}
+.badge{position:absolute;top:-4px;right:-4px;background:#d92d20;color:#fff;font-size:.68rem;font-weight:800;border-radius:999px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.hidden{display:none!important}
+.news{border:1px solid var(--line);background:#100e0b;border-radius:16px;padding:18px;margin-bottom:14px;color:#e9e1cf}
+.news .meta{color:var(--muted);font-size:.82rem}
+.new{background:var(--gold);color:var(--gold-ink);font-size:.68rem;font-weight:800;border-radius:999px;padding:3px 9px;margin-left:8px;text-transform:uppercase;letter-spacing:.08em}
+.post{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.post img{width:64px;height:80px;object-fit:cover;border-radius:12px;background:#1c1913}
+.post .cap{flex:1;font-size:.94rem;color:#e9e1cf}
+.del{background:none;border:0;color:#ff9d8a;font-weight:700;cursor:pointer;font-family:inherit}
+.preview{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-top:14px;background:#1c1913}
+.err{color:#ff9d8a;font-weight:600;margin-top:12px}
+.ok{color:#5fd68a;font-weight:700;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="loginCard" class="card hidden">
+    <div class="brand"><img data-logo alt="Logomarca Loft 777"><h1>LOFT 777</h1></div>
+    <p class="sub">Painel do dono. Entre para postar novidades na vitrine da loja.</p>
+    <label for="user">Usuário</label><input id="user" autocomplete="username">
+    <label for="pass">Senha</label><input id="pass" type="password" autocomplete="current-password">
+    <button class="btn" id="loginBtn">Entrar</button>
+    <p class="err hidden" id="loginErr">Usuário ou senha incorretos.</p>
+  </div>
+
+  <div id="panel" class="hidden">
+    <div class="top">
+      <div class="brand"><img data-logo alt="Logomarca Loft 777"><div><h1>LOFT 777</h1><p style="color:var(--muted)">Painel do dono</p></div></div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="bell" id="bell" aria-label="Novidades do painel">🔔<span class="badge hidden" id="badge"></span></button>
+        <button class="btn light" id="logout">Sair</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="newsCard">
+      <h2>Novidades do seu painel</h2>
+      <div id="newsList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Postar novidade na vitrine</h2>
+      <label for="photo">Foto da peça</label>
+      <input id="photo" type="file" accept="image/*">
+      <img id="preview" class="preview hidden" alt="Prévia da foto">
+      <label for="caption">Legenda</label>
+      <textarea id="caption" rows="3" placeholder="Ex.: Chegou camisa nova da Teaser, do P ao GG. Chama no WhatsApp!"></textarea>
+      <button class="btn" id="publish">Publicar na vitrine</button>
+      <p class="ok hidden" id="pubOk">Publicado! Já está aparecendo na página da loja.</p>
+      <p class="err hidden" id="pubErr">Escolha uma foto e escreva a legenda.</p>
+    </div>
+
+    <div class="card">
+      <h2>Suas postagens</h2>
+      <div id="postList"></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/logo.js"></script>
+<script src="assets/js/novidades.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll("[data-logo]").forEach(i=>i.src=window.LOFT_LOGO||"");
+if(window.LOFT_LOGO){const f=document.createElement("link");f.rel="icon";f.href=window.LOFT_LOGO;document.head.appendChild(f);}
+let photoData="";
+function isLogged(){return sessionStorage.getItem("loft-admin")==="1";}
+function show(){
+  $("#loginCard").classList.toggle("hidden",isLogged());
+  $("#panel").classList.toggle("hidden",!isLogged());
+  if(isLogged()){renderNews();renderPosts();}
+}
+$("#loginBtn").onclick=()=>{
+  if($("#user").value.trim()==="loft777" && $("#pass").value==="demo123"){
+    sessionStorage.setItem("loft-admin","1");show();
+  }else{$("#loginErr").classList.remove("hidden");}
+};
+$("#logout").onclick=()=>{sessionStorage.removeItem("loft-admin");show();};
+
+function readNews(){return JSON.parse(localStorage.getItem("loft-news-read")||"[]");}
+function renderNews(){
+  const read=readNews();
+  const unread=(window.NOVIDADES||[]).filter(n=>!read.includes(n.id));
+  const badge=$("#badge");
+  badge.textContent=unread.length;
+  badge.classList.toggle("hidden",!unread.length);
+  $("#newsList").innerHTML=(window.NOVIDADES||[]).map(n=>
+    '<div class="news"><p class="meta">'+n.data+(read.includes(n.id)?"":'<span class="new">Novo</span>')+"</p>"+
+    "<strong>"+n.titulo+"</strong><p>"+n.texto+"</p><p style='color:var(--muted)'><strong>Como usar:</strong> "+n.comoUsar+"</p></div>").join("");
+}
+$("#bell").onclick=()=>{
+  const card=$("#newsCard"); card.classList.toggle("hidden");
+  if(!card.classList.contains("hidden")){
+    localStorage.setItem("loft-news-read",JSON.stringify((window.NOVIDADES||[]).map(n=>n.id)));
+    renderNews();
+  }
+};
+
+$("#photo").onchange=e=>{
+  const file=e.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{photoData=reader.result;const p=$("#preview");p.src=photoData;p.classList.remove("hidden");};
+  reader.readAsDataURL(file);
+};
+function loadPosts(){return JSON.parse(localStorage.getItem("loft-posts")||"[]");}
+$("#publish").onclick=()=>{
+  const cap=$("#caption").value.trim();
+  if(!photoData||!cap){$("#pubErr").classList.remove("hidden");$("#pubOk").classList.add("hidden");return;}
+  const posts=loadPosts();
+  posts.unshift({id:"post-"+Date.now(),img:photoData,cap:cap,likes:0,comments:[]});
+  localStorage.setItem("loft-posts",JSON.stringify(posts));
+  $("#caption").value="";photoData="";$("#photo").value="";$("#preview").classList.add("hidden");
+  $("#pubErr").classList.add("hidden");$("#pubOk").classList.remove("hidden");
+  renderPosts();
+};
+function renderPosts(){
+  const posts=loadPosts();
+  $("#postList").innerHTML=posts.length?posts.map(p=>
+    '<div class="post"><img src="'+p.img+'" alt=""><p class="cap">'+p.cap+'</p>'+
+    '<button class="del" data-del="'+p.id+'">Excluir</button></div>').join("")
+    :'<p style="color:var(--muted)">Nenhuma postagem sua ainda. Publique a primeira novidade acima.</p>';
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    const rest=loadPosts().filter(p=>p.id!==b.dataset.del);
+    localStorage.setItem("loft-posts",JSON.stringify(rest));renderPosts();
+  });
+}
+show();
+</script>
+</body>
+</html>
