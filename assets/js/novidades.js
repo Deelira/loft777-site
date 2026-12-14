@@ -2,6 +2,13 @@
 // Cada item: id único, data, título, texto e comoUsar (linguagem simples).
 window.NOVIDADES = [
   {
+    id: "2026-12-14-pecas-estoque",
+    data: "14/12/2026",
+    titulo: "Painel completo: resumo, peças e estoque",
+    texto: "Seu painel ganhou um resumo no topo (peças cadastradas, ativas, estoque total, alertas de estoque baixo ou esgotado e postagens na vitrine) e o cadastro completo das peças, com busca, filtros, tamanhos, estoque, preço opcional, status e foto. Peça ativa aparece na coleção da página; oculta sai; esgotada aparece sem botão de compra. E agora, depois de entrar uma vez, o painel abre direto, sem pedir login de novo.",
+    comoUsar: "Abra o painel, confira o resumo e cadastre ou edite as peças em Peças e estoque — o cadastro já vem com as peças da coleção, é só preencher estoque e preço quando quiser."
+  },
+  {
     id: "2026-12-14-estetica-premium",
     data: "14/12/2026",
     titulo: "Página mais alinhada e profissional",

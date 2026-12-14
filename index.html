@@ -192,6 +192,43 @@ const PRODUCTS = [
   {id:11,name:"Camisas Teaser — variedades",cat:"Camisas",img:"variedades"}
 ];
 const CATS = ["Tudo","Camisas","Camisetas","Calças","Conjuntos","Calçados","Acessórios"];
+/* Peças do cadastro do dono (admin.html + estoque.js): a coleção lê o
+   mesmo localStorage deste aparelho. Peça nova ativa entra na coleção,
+   oculta sai, esgotada aparece sem botão de compra e preço preenchido
+   é mostrado. Sem cadastro salvo, nada muda. */
+(function aplicarCadastroAdmin(){
+  let cadastro=null, excluidas=[];
+  try{
+    cadastro=JSON.parse(localStorage.getItem("loft-pecas-v1"));
+    excluidas=(JSON.parse(localStorage.getItem("loft-pecas-v1-excluidas")||"[]")||[]).map(String);
+  }catch(e){}
+  if(!Array.isArray(cadastro))return;
+  const porId={}; cadastro.forEach(p=>{porId[String(p.id)]=p;});
+  for(let i=PRODUCTS.length-1;i>=0;i--){
+    const reg=porId[String(PRODUCTS[i].id)];
+    if(excluidas.includes(String(PRODUCTS[i].id))||(reg&&reg.status==="oculto")){PRODUCTS.splice(i,1);continue;}
+    if(reg){
+      PRODUCTS[i].name=reg.nome||PRODUCTS[i].name;
+      PRODUCTS[i].cat=reg.categoria||PRODUCTS[i].cat;
+      if(reg.tamanhos&&reg.tamanhos.length)PRODUCTS[i].sizes=reg.tamanhos;
+      PRODUCTS[i].preco=reg.preco==null?null:Number(reg.preco);
+      PRODUCTS[i].estoque=reg.estoque==null?null:Number(reg.estoque);
+      PRODUCTS[i].status=reg.status||"ativo";
+      if(reg.foto)PRODUCTS[i].foto=reg.foto;
+    }
+  }
+  cadastro.forEach(reg=>{
+    if(reg.daColecao||reg.status==="oculto")return;
+    PRODUCTS.unshift({id:String(reg.id),name:reg.nome||"Peça da loja",cat:reg.categoria||"Novidades",
+      foto:reg.foto||"",sizes:reg.tamanhos&&reg.tamanhos.length?reg.tamanhos:["P","M","G","GG"],
+      preco:reg.preco==null?null:Number(reg.preco),estoque:reg.estoque==null?null:Number(reg.estoque),
+      status:reg.status||"ativo"});
+  });
+  PRODUCTS.forEach(p=>{if(!CATS.includes(p.cat))CATS.push(p.cat);});
+})();
+function pecaEsgotada(p){return p.status==="esgotado"||p.estoque===0;}
+function formatarPreco(v){return "R$ "+Number(v).toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".");}
+
 const SIZES = ["P","M","G","GG"];
 let filter = "Tudo";
 const chosen = {};
@@ -209,10 +246,11 @@ function renderGrid(){
   const list = PRODUCTS.filter(p=>filter==="Tudo"||p.cat===filter);
   $("#grid").innerHTML = list.map(p=>{
     const sizes = p.sizes || SIZES; const size = chosen[p.id] || sizes[Math.min(1,sizes.length-1)];
-    return '<article class="card"><div class="ph"><img loading="lazy" src="'+imgUrl(p.img)+'" alt="'+p.name+'"><span class="tag">Foto real da loja</span></div>'+
-    '<div class="info"><h3>'+p.name+'</h3><p class="cat">'+p.cat+' · preço no WhatsApp</p>'+
+    const esgotada = pecaEsgotada(p);
+    return '<article class="card"><div class="ph"><img loading="lazy" src="'+(p.foto?String(p.foto).replace(/"/g,"&quot;"):imgUrl(p.img))+'" alt="'+p.name+'"><span class="tag">'+(esgotada?"Esgotado":"Foto real da loja")+'</span></div>'+
+    '<div class="info"><h3>'+p.name+'</h3><p class="cat">'+p.cat+(p.preco!=null&&!isNaN(p.preco)?' · '+formatarPreco(p.preco):' · preço no WhatsApp')+'</p>'+
     '<div class="sizes">'+sizes.map(s=>'<button data-p="'+p.id+'" data-s="'+s+'" class="'+(s===size?"on":"")+'">'+s+"</button>").join("")+"</div>"+
-    '<button class="add" data-add="'+p.id+'">Adicionar à sacola</button></div></article>';
+    '<button class="add" data-add="'+p.id+'"'+(esgotada?' disabled style="opacity:.55;cursor:not-allowed"':'')+'>'+(esgotada?'Esgotado no momento':'Adicionar à sacola')+'</button></div></article>';
   }).join("");
   document.querySelectorAll(".sizes button").forEach(b=>b.onclick=()=>{chosen[b.dataset.p]=b.dataset.s;renderGrid();});
   document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{
