@@ -16,3 +16,8 @@ compra. Login de demonstração entregue pessoalmente pelo Alisson (não fica
 registrado neste repositório público).
 
 Página criada por Alisson Lira.
+
+
+## Loja completa (15/12/2026)
+Recursos espelhando Nuvemshop/Shopify, sem mensalidade, em `assets/js/loja-plus.js` (identidade intacta):
+cupom de primeira compra `LOFT10` (10%, código/desconto editáveis no painel em "Cupom, troca e entrega"; desconto calculado na sacola quando há preço, senão registrado e escrito na mensagem do WhatsApp), "complete o look" na sacola, recuperação de sacola salva no aparelho (continuar/lembrete WhatsApp), busca rápida, filtro por tamanho (além do de categoria já existente), favoritos, ordenação e selos de troca fácil/entrega editáveis no painel. Configuração e favoritos ficam no navegador do aparelho (demonstração).
